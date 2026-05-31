@@ -1,0 +1,15 @@
+BACKTEST COM IR — RESUMO
+Período: 2025-01-06 → 2026-05-28
+Estratégia: Stop -8% | Trailing +4% | Carryover inteligente
+IR: 15% sobre ganho líquido mensal (netting + loss carryforward)
+
+                   PRÉ-IR          PÓS-IR
+Estratégia:   R$15,727.55(+57.28%)   R$14,673.91(+46.74%)
+IBOV B&H:     R$14,585.91(+45.86%)   R$13,898.02(+38.98%)
+
+Alpha pós-IR vs IBOV pós-IR:  +7.76pp
+Alpha pós-IR vs IBOV pré-IR:  +0.88pp
+
+IR pago (estratégia): R$    858.54
+IR pago (IBOV B&H):   R$    687.89
+IR pago a mais:       R$    170.65
