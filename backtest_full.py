@@ -17,14 +17,15 @@ import warnings
 warnings.filterwarnings("ignore")
 
 # ── Configuração ─────────────────────────────────────────────────────────────
-PERIOD_START = date(2025, 1, 6)   # primeira segunda-feira de jan/2025
-PERIOD_END   = date(2026, 5, 28)
-DOWNLOAD_FROM = "2024-01-01"       # lookback extra para cálculo de 52W
-INITIAL      = 10_000.0
-ACTIVATION   = 4
-STOP_LOSS    = -8
-MIN_VOL      = 500_000
-RESULTS_DIR  = "results"
+PERIOD_START  = date(2020, 1, 6)   # primeira segunda-feira de jan/2020
+PERIOD_END    = date(2026, 5, 28)
+DOWNLOAD_FROM = "2019-01-01"        # lookback extra para cálculo de 52W
+INITIAL       = 10_000.0
+ACTIVATION    = 4
+STOP_LOSS     = -8
+MIN_VOL       = 500_000
+RESULTS_DIR   = "results"
+RUN_LABEL     = "2020_2026"         # used in output filenames
 
 TICKERS_B3 = [
     "ABEV3","ALOS3","ALPA4","ASAI3","AURE3","B3SA3","BBAS3","BBDC3","BBDC4","BBSE3",
@@ -204,7 +205,7 @@ class Tee:
 
 
 def save_csv(records, ibov_entry_price, raw):
-    path = os.path.join(RESULTS_DIR, "backtest_periods.csv")
+    path = os.path.join(RESULTS_DIR, f"backtest_periods_{RUN_LABEL}.csv")
     fields = [
         "periodo","inicio","fim","parcial",
         "pick1","pick1_score","pick1_entrada","pick1_gain_pct","pick1_max_milestone",
@@ -259,7 +260,7 @@ def save_csv(records, ibov_entry_price, raw):
 
 
 def save_summary(records, ibov_bh, final, fin_pct, n):
-    path = os.path.join(RESULTS_DIR, "backtest_summary.txt")
+    path = os.path.join(RESULTS_DIR, f"backtest_summary_{RUN_LABEL}.txt")
 
     positive  = [r for r in records if r["r1"]["gain_pct"] + r["r2"]["gain_pct"] > 0]
     negative  = [r for r in records if r["r1"]["gain_pct"] + r["r2"]["gain_pct"] <= 0]
@@ -343,7 +344,7 @@ def save_summary(records, ibov_bh, final, fin_pct, n):
 
 def run():
     os.makedirs(RESULTS_DIR, exist_ok=True)
-    report_path = os.path.join(RESULTS_DIR, "backtest_report.txt")
+    report_path = os.path.join(RESULTS_DIR, f"backtest_report_{RUN_LABEL}.txt")
     tee = Tee(report_path)
     sys.stdout = tee
 
